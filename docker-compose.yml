@@ -1,0 +1,6 @@
+services:
+  agent:
+    build: .
+    environment:
+      TD_API_KEY: 92839a2289e549f185cb5e5e89611587
+

@@ -64,6 +64,10 @@ class Configs(BaseSettings):
         Optional base URL for web search service.
     web_search_api_key : str or None
         Optional API key for web search service.
+    tdclient_api_key : str or None
+        Optional API key for Twelvedata stock market data service.
+    kaggle_api_token : str or None
+        Optional API token for Kaggle datasets.
 
     Examples
     --------
@@ -79,7 +83,7 @@ class Configs(BaseSettings):
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", env_ignore_empty=True
+        env_file=".env", env_file_encoding="utf-8", env_ignore_empty=True, extra="ignore"
     )
 
     openai_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -120,3 +124,9 @@ class Configs(BaseSettings):
     # Optional configs for web search tool
     web_search_base_url: str | None = None
     web_search_api_key: str | None = None
+
+    # Optional Twelvedata API key for stock data
+    tdclient_api_key: str | None = None
+
+    # Optional Kaggle API token for dataset access
+    kaggle_api_token: str | None = None
